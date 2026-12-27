@@ -437,10 +437,7 @@ class SchedulerService:
         if self._schedule_callback:
             self._schedule_callback(timer_id, delay_seconds, description, session_id)
 
-        return (
-            f"Timer '{timer_id}' set. It will fire in {delay_seconds} seconds. "
-            f"Description: {description}"
-        )
+        return f"Timer '{timer_id}' set. It will fire in {delay_seconds} seconds. Description: {description}"
 
     def schedule_task(self, when: str, description: str, session_id: str = "default") -> str:
         if not description.strip():
