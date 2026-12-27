@@ -77,7 +77,7 @@ Pyright checks pass. Native microphone and speaker testing remains macOS-only.
 
 ## Deployment
 
-Deployed `yumi-nexus:macmini-20260928-voice-r6` to all six application services;
+Deployed `macmini-20260928-voice-r6` to all six application services;
 API is healthy. Local/public health and the saved voice credential's authenticated
 capabilities endpoint return 200. The installed prompt catalog is version 1.3.0,
 hash `feb17cc9f0a1cd76`. The r5 release/image and previous compose file remain

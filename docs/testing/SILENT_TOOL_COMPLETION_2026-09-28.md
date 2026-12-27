@@ -53,14 +53,14 @@ an upstream playback failure, reported through the normal error path.
 
 ## Deployment
 
-The local Nexus Docker application services run
-`yumi-nexus:macmini-20260928-voice-r7`. Local/public health checks and authenticated
+The local Docker application services run
+`macmini-20260928-voice-r7`. Local/public health checks and authenticated
 capabilities passed, including `silent_tool_completion: true`. The installed
 Room Control app received the music registration and Python SDK updates; its
 original signing identity was preserved and signature verification passed.
 
-- Release: `/Users/wenxijiao/Services/nexus/releases/release-20260928-211151-silent-tool-completion`
-- App backup: `/Users/wenxijiao/Services/nexus/backups/roomcontrol-silent-tool-20260928-211237/Room Control.app`
+- Release: `release-20260928-211151-silent-tool-completion`
+- App backup: `roomcontrol-silent-tool-20260928-211237/Room Control.app`
 
 The local editable voice client also includes a fix for reporting an unbuffered
 HTTP error from the TTS stream. That client-only follow-up was made after the r7
