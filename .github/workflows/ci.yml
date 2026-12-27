@@ -26,6 +26,13 @@ jobs:
       - name: Install package
         run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
 
+      - name: Set up Linux audio for voice tests
+        # Ubuntu 26.04's PortAudio connects to PulseAudio when sounddevice is imported.
+        run: &setup-linux-audio |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libportaudio2 pulseaudio
+          pulseaudio --start --exit-idle-time=-1
+
       - name: Compile Python sources
         run: python -m compileall yumi
 
@@ -102,8 +109,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libportaudio2
+      - name: Set up Linux audio for voice tests
+        if: runner.os == 'Linux'
+        run: *setup-linux-audio
       - run: python -m pip install build pytest
       - run: python -m build --wheel --outdir voice-dist
       - run: python -m build packaging/yumi --wheel --outdir voice-dist
@@ -170,15 +178,14 @@ jobs:
 
   swift:
     name: Swift SDK
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Swift
-        uses: swift-actions/setup-swift@v2
-        with:
-          swift-version: "5.10"
+      # Use Xcode's bundled compiler so it matches the runner's macOS SDK.
+      - name: Show Swift toolchain
+        run: swift --version
 
       - name: Build
         working-directory: yumi/sdk/swift
@@ -282,6 +289,9 @@ jobs:
 
       - name: Install package
         run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
+
+      - name: Set up Linux audio for voice tests
+        run: *setup-linux-audio
 
       # Coverage spans the whole core package (platform + features + api) so
       # regressions in any subsystem are visible. The run is reported but not

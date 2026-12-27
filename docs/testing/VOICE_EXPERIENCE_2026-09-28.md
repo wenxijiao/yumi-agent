@@ -65,14 +65,14 @@ not establish natural pitch accent; a Japanese listener still needs to compare i
 Same-text Japanese sample: old synthesis 7.04 s with 7.04 s audio; updated
 synthesis 6.89 s with 7.48 s audio. Both transcribed back to the intended Japanese
 sentence (minor orthography differences). This is not an accent-quality score.
-Samples are at `/Users/wenxijiao/Downloads/yumi-voice-20260928/`.
+Samples are at `~/Downloads/yumi-voice-20260928/`.
 
 A short physical playback test completed with the current iPhone microphone and
 Mac mini speaker at 48 kHz; 4 capture frames arrived during the cue. No microphone
 recording was saved or uploaded. The stream was closed afterward. This verifies
 device operation, not perceived loudness or human wake recognition.
 
-Deployed `yumi-nexus:macmini-20260928-voice-r5` on this Mac. All six application
+Deployed `macmini-20260928-voice-r5` on this Mac. All six application
 services are running, API healthy. Local/public health and authenticated voice
 capabilities pass; a container-side assertion verifies the Japanese delivery
 profile and full-reply context. Previous r4 image/release and compose backup remain

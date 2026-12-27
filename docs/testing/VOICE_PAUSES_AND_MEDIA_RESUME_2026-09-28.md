@@ -58,11 +58,11 @@ audio-device recovery; they do not establish far-field or accent accuracy.
 
 ## Deployment
 
-All six local Nexus application services run `yumi-nexus:macmini-20260928-voice-r8`.
+All six local application services run `macmini-20260928-voice-r8`.
 API health is healthy and authenticated capabilities advertise
 `media_playback_watch: true`. The previous r7 image and compose snapshot remain
 available. Source snapshot:
-`/Users/wenxijiao/Services/nexus/releases/release-20260928-215915-voice-resume`.
+`release-20260928-215915-voice-resume`.
 
 The old local `yumi --voice` process was stopped for testing. Restart that command
 to load the editable client. No PyPI release or Room Control app rebuild was needed.

@@ -91,7 +91,7 @@ is retained for the next `yumi --voice` run.
   pause command releases it until Enter resumes capture. Human assessment of the
   cues, improved barge-in threshold and audio-profile recovery is still required.
 
-Deployed the feedback update as `yumi-nexus:macmini-20260926-voice-r4`. All six
+Deployed the feedback update as `macmini-20260926-voice-r4`. All six
 application services started; API is healthy. Local/public `/health` and saved
 voice-credential `/chat/capabilities` returned 200. A container-side smoke check
 confirmed structured playback feedback and prompt catalog 1.2.2. The local CLI

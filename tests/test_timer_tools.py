@@ -64,11 +64,14 @@ def test_registered_timer_tool_starts_on_event_loop_and_survives_restart(tmp_pat
     monkeypatch.setitem(TOOL_REGISTRY, "set_timer", {"callable": timer_tools.set_timer})
 
     async def invoke():
-        result = await execute_registered_tool("set_timer", {
-            "delay_seconds": 1200,
-            "description": "Turn on the room lights",
-            "session_id": "personal-test",
-        })
+        result = await execute_registered_tool(
+            "set_timer",
+            {
+                "delay_seconds": 1200,
+                "description": "Turn on the room lights",
+                "session_id": "personal-test",
+            },
+        )
         await asyncio.wait_for(scheduled.wait(), timeout=1)
         assert "Timer '" in result
         assert "in 1200 seconds" in result
@@ -86,8 +89,11 @@ def test_stale_one_shot_does_not_turn_on_lights_after_long_outage(tmp_path):
     service = SchedulerService(schedules_path=tmp_path / "schedules.json")
     fire_at = datetime.now(timezone.utc) - timedelta(hours=1)
     service.active_timers["old"] = {
-        "id": "old", "type": "timer", "description": "Turn on lights",
-        "fire_at": fire_at.isoformat(), "session_id": "personal-test",
+        "id": "old",
+        "type": "timer",
+        "description": "Turn on lights",
+        "fire_at": fire_at.isoformat(),
+        "session_id": "personal-test",
     }
     service._save_schedules()
     restored = SchedulerService(schedules_path=tmp_path / "schedules.json")

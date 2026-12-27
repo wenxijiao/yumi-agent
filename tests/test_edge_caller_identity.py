@@ -121,14 +121,15 @@ def test_effective_caller_single_user_is_local():
 
 
 def test_dispatcher_stamps_caller(monkeypatch, bound_identity):
-    from yumi.core.platform.dispatch import dispatcher as dispatcher_mod
     from yumi.core.platform.dispatch.dispatcher import ToolDispatcher
     from yumi.core.platform.dispatch.local import LocalToolExecutor
+    from yumi.core.platform.runtime.edge_naming import edge_tool_key_prefix
 
     bound_identity("u_real", source="plugin")
     runtime = get_default_runtime()
-    runtime.edge_registry.active_connections["dev"] = _FramePeer(runtime)
-    monkeypatch.setattr(dispatcher_mod, "resolve_edge_for_prefixed_tool_name", lambda name, reg: "dev")
+    tool_name = edge_tool_key_prefix("dev") + "do"
+    monkeypatch.setitem(runtime.edge_registry.active_connections, "dev", _FramePeer(runtime))
+    monkeypatch.setitem(runtime.edge_registry.tools, "dev", {tool_name: {"reply_on_success": False}})
 
     d = ToolDispatcher(
         runtime,
@@ -136,11 +137,11 @@ def test_dispatcher_stamps_caller(monkeypatch, bound_identity):
         edge_executor=EdgeToolExecutor(runtime, default_timeout=5),
     )
     ctx = TurnContext(prompt="hi", session_id="s1", owner_uid="u_owner")
-    inv, event = d._resolve_edge_invocation("do", "edge_dev_do", "c1", {"x": 1}, ctx)
+    inv, event = d._resolve_edge_invocation("do", tool_name, "c1", {"x": 1}, ctx)
     assert event is None and inv is not None
     assert inv.caller_user_id == "u_real"
-
-    runtime.edge_registry.active_connections.pop("dev", None)
+    assert inv.original_tool_name == "do"
+    assert inv.reply_on_success is False
 
 
 # ── SDK: schema hides the reserved param ──────────────────────────────────

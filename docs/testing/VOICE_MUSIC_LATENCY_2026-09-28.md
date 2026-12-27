@@ -66,12 +66,12 @@ in these successful tests and is not claimed fixed.
 
 ## Deployment
 
-All six local Nexus application services use `yumi-nexus:macmini-20260928-voice-r9`.
+All six local application services use `macmini-20260928-voice-r9`.
 Prompt catalog hash: `b58f160486dc0102`. Release snapshot:
-`/Users/wenxijiao/Services/nexus/releases/release-20260928-222716-voice-music-latency`.
+`release-20260928-222716-voice-music-latency`.
 The Room Control Python adapter was updated and its original signing identity
 preserved; deep signature verification passed. App backup:
-`/Users/wenxijiao/Services/nexus/backups/roomcontrol-music-latency-20260928-222757`.
+`roomcontrol-music-latency-20260928-222757`.
 
 The previous image/source and compose file remain available for rollback. The
 old voice process was stopped for testing; rerun `yumi --voice` to load the local
